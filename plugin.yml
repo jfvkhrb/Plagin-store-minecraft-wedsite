@@ -1,0 +1,7 @@
+name: VaultStore
+author: ServerOwner
+version: 1.0.0
+main: com.example.vaultstore.VaultStorePlugin
+api-version: '1.21'
+softdepend: [Vault, LuckPerms, Essentials]
+description: Secure Vault Economy store API for a website.

@@ -1,0 +1,87 @@
+# Keep the API bound to localhost. Put an HTTPS reverse proxy in front of it.
+api:
+  enabled: true
+  host: "127.0.0.1"
+  port: 8765
+  # Use a long random value (at least 32 characters) and set the same value as Vercel VAULT_API_TOKEN.
+  token: "CHANGE_ME_TO_A_LONG_RANDOM_SECRET_TOKEN_64_CHARS"
+  max-body-bytes: 8192
+
+currency:
+  name: "Coins"
+
+# All prices and delivery commands are controlled here on the Minecraft server.
+# Commands run as console. Do not include the leading slash.
+products:
+  rank:
+    vip:
+      name: "VIP"
+      price: 500
+      description: "VIP rank"
+      commands:
+        - "lp user {player} parent set vip"
+    vip-plus:
+      name: "VIP+"
+      price: 750
+      description: "VIP Plus rank"
+      commands:
+        - "lp user {player} parent set vipplus"
+    mvp:
+      name: "MVP"
+      price: 1000
+      description: "MVP rank"
+      commands:
+        - "lp user {player} parent set mvp"
+    god:
+      name: "GOD"
+      price: 2000
+      description: "GOD rank"
+      commands:
+        - "lp user {player} parent set god"
+  coins:
+    1-000-coins:
+      name: "1,000 Coins"
+      price: 100
+      description: "1,000 in-game coins"
+      commands:
+        - "eco give {player} 1000"
+    5-000-coins:
+      name: "5,000 Coins"
+      price: 450
+      description: "5,000 in-game coins"
+      commands:
+        - "eco give {player} 5000"
+    12-000-coins:
+      name: "12,000 Coins"
+      price: 900
+      description: "12,000 in-game coins"
+      commands:
+        - "eco give {player} 12000"
+  keys:
+    3-crate-keys:
+      name: "3 Crate Keys"
+      price: 150
+      description: "Three common crate keys"
+      commands:
+        - "excellentcrates key give {player} vote 3"
+    10-crate-keys:
+      name: "10 Crate Keys"
+      price: 450
+      description: "Ten common crate keys"
+      commands:
+        - "excellentcrates key give {player} vote 10"
+    25-crate-keys:
+      name: "25 Crate Keys"
+      price: 1000
+      description: "Twenty-five common crate keys"
+      commands:
+        - "excellentcrates key give {player} vote 25"
+  kits:
+    starter:
+      name: "Starter Kit"
+      price: 250
+      description: "Starter kit"
+      commands:
+        - "kit starter {player}"
+
+# Duplicate order IDs are stored here automatically. Do not edit while server is running.
